@@ -10,6 +10,7 @@ plugins {
     id("biz.aQute.bnd.builder") version "6.4.0"
     id("com.vanniktech.maven.publish") version "0.19.0"
     // id("org.beryx.jar") version "2.0.0"
+    id("info.solidsoft.pitest") version "1.15.0"
 }
 
 jacoco {
@@ -51,6 +52,7 @@ dependencies {
     testImplementation "org.testng:testng:7.6.0"
     testImplementation "com.beust:jcommander:1.82"
     testImplementation "org.mockito:mockito-core:5.+"
+    pitest "org.pitest:pitest-testng-plugin:1.0.0"
 }
 
 compileJava.options.fork = true
@@ -154,4 +156,12 @@ license {
     skipExistingHeaders true
     ignoreFailures true
     excludes(["**/*.md", "**/*.txt"])
+}
+
+pitest {
+    targetClasses = ['hu.akarnokd.rxjava3.*']
+    outputFormats = ['XML', 'HTML']
+    useClasspathFile = true
+    pitestVersion = '1.17.3'
+    jvmArgs = ['--enable-preview']
 }
