@@ -50,6 +50,7 @@ dependencies {
     testImplementation "org.reactivestreams:reactive-streams-tck:1.0.4"
     testImplementation "org.testng:testng:7.6.0"
     testImplementation "com.beust:jcommander:1.82"
+    testImplementation "org.mockito:mockito-core:5.+"
 }
 
 compileJava.options.fork = true
@@ -69,9 +70,10 @@ if (System.getenv("CI") != null) {
     }
     if (System.properties['os.name'].toLowerCase().contains('windows')) {
         println "it's Windows"
-        compileJava.options.forkOptions.executable = "c:/work/" + loomDir + "/bin/javac.exe"
-        javadoc.executable = "c:/work/" + loomDir + "/bin/javadoc.exe"
-        test.executable = "c:/work/" + loomDir + "/bin/java.exe"
+        def javaHome = System.getenv("JAVA_HOME") ?: ("c:/work/" + loomDir)
+        compileJava.options.forkOptions.executable = javaHome + "/bin/javac.exe"
+        javadoc.executable = javaHome + "/bin/javadoc.exe"
+        test.executable = javaHome + "/bin/java.exe"
     } else {
         println "it's Linux probably"
         def uname = System.properties['user.home']
@@ -85,7 +87,7 @@ def testExecutable = test.executable
 
 tasks.withType(JavaCompile) {
     options.compilerArgs << "-parameters"
-    // options.compilerArgs << "--enable-preview"
+    options.compilerArgs << "--enable-preview"
 }
 
 /*
